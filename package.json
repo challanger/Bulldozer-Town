@@ -1,0 +1,25 @@
+{
+  "name": "bulldozer-town",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Top-down pixel-art bulldozer game built with Phaser 3 and TypeScript. The map is a Tiled JSON file.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "tsx --test \"tests/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "assets": "tsx tools/generate-assets.ts",
+    "preview:map": "tsx tools/preview-map.ts"
+  },
+  "dependencies": {
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vite": "^6.0.0"
+  }
+}
