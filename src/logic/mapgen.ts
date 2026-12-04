@@ -21,6 +21,9 @@ import {
 import type { TownDef } from './types';
 import { World, defaultTileDefs } from './world';
 
+/** Straight-line distance. (Math.hypot can differ in its last bit between Node versions, which would change the generated map; sqrt is exact.) */
+const dist = (dx: number, dy: number): number => Math.sqrt(dx * dx + dy * dy);
+
 /** The four big towns sit in a 132x108 block; the starter town's valley is added to the left of it. */
 const MAIN_WIDTH = 132;
 export const STARTER_PAD = 24;
@@ -123,7 +126,7 @@ function distToSegment(px: number, py: number, ax: number, ay: number, bx: numbe
   const dx = bx - ax;
   const dy = by - ay;
   const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)));
-  return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+  return dist(px - (ax + t * dx), py - (ay + t * dy));
 }
 
 function riverDistance(px: number, py: number): number {
@@ -422,7 +425,7 @@ function generateMainTown(seed: number): MapData {
           const sideways = rng() < 0.5;
           const x = sideways ? (onTop ? setIn.x0 : setIn.x1) : randInt(rng, setIn.x0, setIn.x1);
           const y = sideways ? randInt(rng, setIn.y0, setIn.y1) : onTop ? setIn.y0 : setIn.y1;
-          if (!isFree(x, y) || benches.some(([bx, by]) => Math.hypot(bx - x, by - y) < 5)) continue;
+          if (!isFree(x, y) || benches.some(([bx, by]) => dist(bx - x, by - y) < 5)) continue;
           setS(x, y, sideways ? LOCAL.BENCH_V : LOCAL.BENCH_H);
           benches.push([x, y]);
         }
@@ -603,7 +606,7 @@ function placeSpawns(world: World, rng: Rng, towns: TownDef[]): Spawns {
   const first = streets(towns[0]);
   const player = centre(first.mainCol, first.mainRow);
   const far = (cx: number, cy: number, from: Array<{ x: number; y: number }>, minCells: number) =>
-    from.every((p) => Math.hypot(p.x - (cx + 0.5) * ts, p.y - (cy + 0.5) * ts) >= minCells * ts);
+    from.every((p) => dist(p.x - (cx + 0.5) * ts, p.y - (cy + 0.5) * ts) >= minCells * ts);
   const taken = [player];
 
   const cars: Spawns['cars'] = [];

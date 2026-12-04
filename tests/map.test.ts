@@ -280,7 +280,15 @@ describe('shipped public/assets/town.json', () => {
   it('loads, matches the generator output, and can be played headlessly', async () => {
     const { readFileSync } = await import('node:fs');
     const loaded = parseTiledMap(JSON.parse(readFileSync(file, 'utf8')));
-    assert.deepEqual(Array.from(loaded.world.structures), Array.from(generateTown(7).world.structures));
+    const fresh = generateTown(7).world;
+    const diffs: string[] = [];
+    for (let i = 0; i < fresh.structures.length && diffs.length < 12; i++) {
+      if (fresh.structures[i] !== loaded.world.structures[i]) {
+        diffs.push(`(${i % fresh.width},${Math.floor(i / fresh.width)}): shipped ${loaded.world.structures[i]}, generated ${fresh.structures[i]}`);
+      }
+    }
+    assert.deepEqual(diffs, [], `node ${process.version}: shipped map differs from the generator`);
+    assert.deepEqual(Array.from(loaded.world.structures), Array.from(fresh.structures));
 
     const sim = new Simulation(loaded, RICH);
     let demolished = 0;
