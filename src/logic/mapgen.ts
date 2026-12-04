@@ -522,7 +522,10 @@ function generateMainTown(seed: number): MapData {
     if (rng() < 0.5) roles.push('church');
     roles.push('business', 'business', 'business', 'park', 'park');
     if (rng() < 0.6) roles.push('park');
-    const bySize = lots.map((_, i) => i).sort((a, b) => area(lots[b]) - area(lots[a]) + (rng() - 0.5) * 6);
+    // Biggest lots first, with a little noise. The noise is drawn once per lot, up front: calling rng()
+    // inside the comparator would make the result depend on how this Node version's sort works.
+    const sizeKey = lots.map((l) => area(l) + (rng() - 0.5) * 6);
+    const bySize = lots.map((_, i) => i).sort((a, b) => sizeKey[b] - sizeKey[a] || a - b);
     const assigned: LotRole[] = lots.map(() => 'houses');
     // the big three first, then the rest of the roles in random lots
     const order = [...bySize];
