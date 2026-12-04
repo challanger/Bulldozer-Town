@@ -112,7 +112,7 @@ export class UIScene extends Phaser.Scene {
       .setDepth(18)
       .setVisible(false);
 
-    this.buildIntro(isTouch);
+    this.buildIntro();
     this.buildEndPanel();
     this.layout();
     this.scale.on('resize', () => this.layout());
@@ -179,7 +179,7 @@ export class UIScene extends Phaser.Scene {
     return c;
   }
 
-  private buildIntro(isTouch: boolean): void {
+  private buildIntro(): void {
     const lines = [
       'Welcome to our town!',
       '',

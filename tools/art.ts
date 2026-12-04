@@ -937,7 +937,7 @@ function carFrame(variant: number): PixelBuffer {
     [25, 2],
     [2, 13],
     [25, 13],
-  ]) b.set(x, y, rgb(0, 0, 0, 0));
+  ]) b.set(x, y, rgb(0x000000, 0));
   // hood / trunk shading
   b.rect(19, 3, 6, 10, rgb(shade(body, 0.12)));
   b.rect(3, 3, 3, 10, rgb(shade(body, -0.12)));
@@ -968,7 +968,7 @@ function policeFrame(flash: number): PixelBuffer {
   b.rect(2, 2, 24, 12, rgb(0x1c1f26));
   b.rect(2, 2, 24, 1, rgb(0x3a3f4a));
   b.rect(2, 13, 24, 1, rgb(0x0a0b0e));
-  for (const [x, y] of [[2, 2], [25, 2], [2, 13], [25, 13]]) b.set(x, y, rgb(0, 0, 0, 0));
+  for (const [x, y] of [[2, 2], [25, 2], [2, 13], [25, 13]]) b.set(x, y, rgb(0x000000, 0));
   // white doors
   b.rect(8, 3, 9, 10, rgb(0xf2f2f2));
   b.rect(8, 3, 9, 1, rgb(0xffffff));
